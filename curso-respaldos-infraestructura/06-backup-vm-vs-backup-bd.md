@@ -52,10 +52,19 @@ Resultado: copia **application-consistent** — la base dentro del snapshot est�
 - El VSS tiene **límites de tiempo estrictos** (del orden de decenas de segundos) para todo el ciclo.
 - Vaciar el buffer pool de un servidor grande con mucha carga puede tardar más que el límite (clase 03).
 - Cuando vence: **el quiesce falla**, el job sigue y toma el snapshot igual → copia crash-consistent → NetBackup reporta **Status 1** (éxito parcial).
-- Como el fallo depende de la carga del momento (¿había batch? ¿era fin de mes?), el error **aparece intermitentemente**. Exactamente los "picos que no ocurren siempre" que describían en tu reunión.
+- Como el fallo depende de la carga del momento (¿había batch? ¿era fin de mes?), el error **aparece intermitentemente**.
+
+### Si el quiesce vence, ¿qué se puede hacer?
+- **Dar más tiempo**: hay timeouts configurables (registro de VMware Tools, parámetros de VSS). Pero solo tapa el síntoma: si la base es grande y la carga alta, el problema de fondo sigue.
+- **Atacar la causa**: checkpoints más frecuentes (menos que vaciar de golpe), corregir versiones de VMware Tools/cliente, y mover el respaldo fuera de las horas de carga.
+- **Eliminar el mecanismo**: los **T-SQL Snapshots** (SQL 2022 + NetBackup 10.2+) sacan a VSS del camino — el motor se ordena en milisegundos y el snapshot sale con `quiesce = false`.
+- **Ver el diagnóstico con claridad**: los logs de **bpfis** y el Event Log (VSS/SQLWriter) dicen exactamente qué venció y cuándo. Exactamente los "picos que no ocurren siempre" que describían en tu reunión.
 
 ### Los otros escritores
 VSS congela *todo el volumen*, no solo SQL: si en la VM hay otros servicios con sus propios escritores, todos participan y cualquiera puede ser el que se cuelga. Cuanto más "multiuso" es la VM, más frágil es el quiesce.
+
+### ¿Y en Linux?
+El concepto es igual, el mecanismo no: Linux no tiene VSS. VMware Tools usa **scripts pre-freeze/post-thaw** (que uno puede escribir: "antes de la foto, hacé esto") y utilidades del kernel (`fsfreeze`). Cada motor de base define su propio método: misma idea, distinta plomería.
 
 ---
 

@@ -35,6 +35,14 @@ La analogía: un edificio (servidor físico) con apartamentos (VMs). Cada aparta
 
 ---
 
+**Dónde vive ESXi:** directamente sobre el hardware del servidor, sin Windows debajo (*bare metal*). Toda la potencia de que dispone es la de esa máquina física. Existe el "ESXi anidado" (un ESXi dentro de una VM), pero es solo para laboratorios.
+
+### Clusters de dos niveles (no mezclarlos)
+- **Cluster de infraestructura:** varios ESXi físicos agrupados bajo un vCenter. Si un host cae, sus VMs se levantan en otro (HA) y las VMs pueden migrarse vivas entre hosts (vMotion). Es "físico" en su base, y ojo: los hosts **comparten la misma SAN/datastore** (es lo que permite vMotion y HA).
+- **Cluster de aplicación:** un clúster armado **dentro** de las VMs (ej.: SQL Server Always On). Se dice "virtual" solo porque corre sobre VMs; para el motor, sus VMs son máquinas reales.
+
+Una organización puede tener los dos a la vez: VMs sobre un cluster VMware, y el clúster SQL dentro de esas VMs.
+
 ## 2. Los discos de una VM
 
 Cuando creás una VM, sus discos duros no son discos físicos: son **archivos** en un almacenamiento compartido.

@@ -103,6 +103,8 @@ Estado MULTI_USER, propietario de la base, Service Broker si la app lo usa, Quer
 ### Qué es
 **Always On Availability Group (AG)**: la característica de SQL Server para tener las bases **replicadas en tiempo real** entre 2+ nodos. Cada base tiene una **primaria** (se escribe ahí) y una o más **secundarias** (copias sincronizadas, para alta disponibilidad y/o lectura).
 
+> **No confundir los dos niveles** (clase 01): el **cluster de infraestructura** (varios ESXi bajo vCenter) y este **cluster de aplicación** (Always On dentro de las VMs) viven en capas distintas. Es perfectamente posible tener ambos: las VMs sobre un cluster VMware, y el AG corriendo dentro de esas VMs.
+
 ### Roles por base
 Un mismo servidor puede ser primario de unas bases y secundario de otras. Tras un **failover** (caída o cambio de rol), los roles se intercambian.
 

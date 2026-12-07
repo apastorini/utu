@@ -78,6 +78,8 @@ Para la versión exacta de NetBackup en uso, los flujos típicos incluyen (núme
 3. NetBackup respalda la carpeta de staging como **archivos** (política Standard), sin entrar nunca a producción.
 4. El staging tiene **cuota/rotación**: conserva lo necesario hasta que NetBackup lo respaldó.
 
+> **Rotación de archivos** = el ciclo "guardar lo nuevo, borrar lo viejo" (ej.: conservar los últimos 5 dumps; al crearse uno nuevo, borrar el más viejo). El cuidado crítico: la regla debe ser **"borrar solo lo que ya está confirmado en el catálogo de NetBackup"** (o con antigüedad suficiente). Si la rotación borra un dump antes de que NetBackup lo procese, ese respaldo **nunca existió** — y nadie se entera hasta intentar restaurar.
+
 ### Las condiciones de seguridad
 1. **Un solo sentido**: producción → staging. Nada inicia desde staging hacia producción (probar).
 2. **Integridad de la transferencia**: checksum/hash de cada archivo; alertar si falta o difiere.

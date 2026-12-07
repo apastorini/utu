@@ -52,6 +52,8 @@ Cuando la aplicación confirma una transacción, el motor hace algo fundamental:
 
 Esto se llama **write-ahead logging** (escribir primero el diario). ¿Por qué? Porque si el servidor explota justo después del COMMIT, con el log basta para rehacer lo prometido. **El log es la garantía de durabilidad.** Memorizá esto: es la razón de casi todo el diseño de respaldos.
 
+Analogía: el log es el "libro de novedades del mostrador" — anotás rápido la operación (es barato: agregar al final de un archivo) y después, con calma, actualizás el archivo maestro (caro: páginas dispersas, índices). Si se corta la luz a mitad del archivo maestro, el libro te dice exactamente hasta dónde llegaste.
+
 ---
 
 ## 4. El log de transacciones: el protagonista

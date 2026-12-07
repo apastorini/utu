@@ -52,6 +52,8 @@ Búsqueda rápida de términos. Ordenados por tema. Cada entrada: definición co
 | **Zona de staging** | Área intermedia donde se depositan archivos de respaldo para su procesamiento posterior. |
 | **Prueba negativa** | Verificar que algo **no** funciona (ej.: desde respaldos no se llega a testing). |
 | **Media server intermedio** | Servidor de respaldo en una zona separada que recibe datos de producción sin ser puente hacia otras zonas. |
+| **Red de gestión** | Red de administración de la plataforma (vCenter ↔ ESXi, APIs, SSH); quien la domina controla todas las VMs. *(Clases 02 y 13)* |
+| **OOB / out-of-band** | Red de control de hardware (iLO/iDRAC): administra el servidor aunque su sistema operativo esté muerto. *(Clase 02)* |
 
 ## SQL Server: fundamentos (Clase 03)
 
@@ -123,6 +125,7 @@ Búsqueda rápida de términos. Ordenados por tema. Cada entrada: definición co
 | **Crash-consistent** | Copia "como si se cortara la luz": no garantiza consistencia lógica de la base. |
 | **Application-consistent** | Copia con la base ordenada (quiesce o snapshot de aplicación exitoso). |
 | **VSS_E_FLUSH_WRITES_TIMEOUT** | Error típico: el quiesce venció por carga. |
+| **pre-freeze / post-thaw** | Scripts de VMware Tools en Linux que se ejecutan antes/después de la foto del snapshot (el equivalente de VSS en Linux). *(Clase 06)* |
 | **T-SQL Snapshot** | Mecanismo de SQL 2022: el motor se suspende (`SUSPEND_FOR_SNAPSHOT_BACKUP`) y el snapshot sale consistente sin VSS. |
 | **.bkm** | Archivo de metadatos del T-SQL Snapshot: estructura, LSNs; habilita restauración granular con cadena. |
 | **METADATA_ONLY** | Comando asociado al .bkm (RESTORE/BACKUP ... WITH METADATA_ONLY). |
@@ -151,3 +154,4 @@ Búsqueda rápida de términos. Ordenados por tema. Cada entrada: definición co
 | **Air gap (lógico)** | Sin conectividad desde la zona de respaldos hacia producción/otros ambientes. |
 | **Mínimo privilegio** | Cada cuenta con solo los permisos estrictamente necesarios. |
 | **Duplicación de imágenes** | Copia de las imágenes de respaldo a un segundo destino (parte del 3-2-1). |
+| **Rotación de archivos** | Ciclo "guardar lo nuevo, borrar lo viejo" en una zona de staging; nunca borrar lo que aún no fue respaldado. *(Clase 09)* |

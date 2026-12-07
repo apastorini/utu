@@ -31,6 +31,21 @@ Consecuencia: el primer respaldo es "pesado" (trae todo), los siguientes solo tr
 
 ---
 
+### Los flujos típicos (quién inicia qué)
+Según versión y funciones, los flujos entre piezas siguen este patrón:
+
+| Flujo | Quién inicia | Para qué |
+|-------|--------------|----------|
+| Primary → Cliente | Primary | "Lanzá el job ahora" (programación) |
+| Cliente → Media server | Cliente | **Enviar los datos** del respaldo |
+| Cliente → Primary | Ambos según función | Estado, listas de archivos, catálogo |
+| Primary → Media server | Primary | Coordinación del destino |
+| Media server → Storage | Media server | Escribir en MSDP |
+
+⚠️ Fíjate que hay flujos **desde respaldos hacia producción** (la primera y la tercera fila): ese es exactamente el punto que exige la **matriz de comunicaciones del fabricante** para la versión concreta en uso (clase 02).
+
+**Aclaración de vocabulario:** el "cliente" de NetBackup es **cualquier servidor que se respalda**. Con agente, el cliente es el servidor productivo. En la arquitectura de staging (clase 09), el cliente es el **servidor de staging** y el productivo **no es cliente de NetBackup** en absoluto.
+
 ## 2. Políticas: cómo se define qué se respalda
 
 Una **política** es la "receta": atributos + clientes + programaciones.

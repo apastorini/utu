@@ -48,6 +48,21 @@ Término clave: la capacidad de un atacante de, habiendo comprometido una máqui
 
 ---
 
+### Red de gestión y red de control (no confundir)
+- **Red de gestión:** la red por la que se administra la plataforma (vCenter ↔ ESXi, APIs, SSH, interfaz web). Un atacante que la domina controla todas las VMs: es una zona sensible en sí misma.
+- **Red out-of-band (OOB)** — a veces llamada "de control" o "consola": tarjetas dedicadas del hardware (iLO, iDRAC) que administran el servidor **aunque su sistema operativo esté muerto**: encender, apagar, ver consola, actualizar firmware. Es el último salvavidas.
+
+### Precauciones sobre el almacenamiento: aislamiento en tres capas
+En una SAN/NAS compartida, el aislamiento entre aplicaciones se construye apilando controles en piezas distintas. Una sola capa floja la derriba todo; un atacante busca la que quedó suelta.
+
+| Capa | Controles | Dónde se aplica |
+|------|-----------|-----------------|
+| **Disco** | **Zoning** (en los switches de la SAN: qué servidor ve qué caja) y **LUN masking** (dentro de la caja: qué LUNs ve cada servidor). Resultado: el servidor de una aplicación no puede ni *ver* los discos de otra. | Redes / Storage |
+| **Plataforma** | Datastores separados por aplicación (no mezclar el core con sistemas chicos), roles de vCenter con mínimos privilegios, y el backup host con acceso solo a los datastores que respalda | Infraestructura |
+| **Red** | VLANs o reglas de firewall para el tráfico de storage, exports de NFS con allowlist (solo ciertos hosts), SMB por cuenta dedicada | Redes / Seguridad |
+
+**ACL (Access Control List)**: el mecanismo genérico de "lista de quién puede qué" — reglas permitir/negar que aparecen en firewalls, routers, exports de NFS y permisos de archivos. El mismo concepto, aplicado en cada capa.
+
 ## 3. Firewalls y reglas
 
 ### Qué hace un firewall
